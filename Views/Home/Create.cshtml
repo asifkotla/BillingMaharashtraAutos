@@ -1,0 +1,173 @@
+﻿@model BillingMaharashtraAutos.Models.Bill
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Create Bill - Used Vehicle</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <header class="text-center mb-4">
+            <h2 class="fw-bold text-primary">🚗 वाहन विक्री बिल प्रणाली</h2>
+          
+        </header>
+
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Create New Bill</h4>
+            </div>
+
+            <div class="card-body">
+                <form asp-action="Create" autocomplete="off">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <!-- Seller Details -->
+                    <h5 class="text-secondary">🧑‍💼 Seller Details</h5>
+                    <hr />
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="SellerName" class="form-label"></label>
+                            <input asp-for="SellerName" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="SellerPhone" class="form-label"></label>
+                            <input asp-for="SellerPhone" class="form-control" />
+                        </div>
+                        <div class="col-md-12">
+                            <label asp-for="SellerAddress" class="form-label"></label>
+                            <input asp-for="SellerAddress" class="form-control" />
+                        </div>
+                    </div>
+
+                    <!-- Buyer Details -->
+                    <h5 class="text-secondary mt-4">🧾 Buyer Details</h5>
+                    <hr />
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="BuyerName" class="form-label"></label>
+                            <input asp-for="BuyerName" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="BuyerPhone" class="form-label"></label>
+                            <input asp-for="BuyerPhone" class="form-control" />
+                        </div>
+                        <div class="col-md-12">
+                            <label asp-for="BuyerAddress" class="form-label"></label>
+                            <input asp-for="BuyerAddress" class="form-control" />
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Details -->
+                    <h5 class="text-secondary mt-4">🚙 Vehicle Details</h5>
+                    <hr />
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="VehicleNumber" class="form-label"></label>
+                            <input asp-for="VehicleNumber" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="VehicleType" class="form-label"></label>
+                            <select asp-for="VehicleType" class="form-select">
+                                <option value="">-- Select Vehicle Type --</option>
+                                <option>Two Wheeler</option>
+                                <option>Four Wheeler</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Model" class="form-label"></label>
+                            <input asp-for="Model" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Make" class="form-label"></label>
+                            <input asp-for="Make" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ChassisNumber" class="form-label"></label>
+                            <input asp-for="ChassisNumber" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="EngineNumber" class="form-label"></label>
+                            <input asp-for="EngineNumber" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Color" class="form-label"></label>
+                            <input asp-for="Color" class="form-control" />
+                        </div>
+                    </div>
+
+                    <!-- Payment Details -->
+                    <h5 class="text-secondary mt-4">💰 Payment Details</h5>
+                    <hr />
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="DecidedAmount" class="form-label"></label>
+                            <input asp-for="DecidedAmount" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="AdvanceAmount" class="form-label"></label>
+                            <input asp-for="AdvanceAmount" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="RemainingAmount" class="form-label"></label>
+                            <input asp-for="RemainingAmount" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="TransferCharges" class="form-label"></label>
+                            <input asp-for="TransferCharges" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Commission" class="form-label"></label>
+                            <input asp-for="Commission" class="form-control" />
+                        </div>
+                        <div class="col-md-12">
+                            <label asp-for="PaymentMode" class="form-label d-block"></label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" asp-for="PaymentMode" value="Cash" />
+                                <label class="form-check-label">Cash</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" asp-for="PaymentMode" value="Online" />
+                                <label class="form-check-label">Online</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" asp-for="PaymentMode" value="Online + Cash" />
+                                <label class="form-check-label">Online + Cash</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="mt-4 text-end">
+                        <button type="submit" class="btn btn-success px-4">🧾 Generate Bill</button>
+                        <a asp-action="Index" class="btn btn-secondary ms-2">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Optional JS: Auto-calculate RemainingAmount -->
+    <script>
+        const decided = document.querySelector('#DecidedAmount');
+        const advance = document.querySelector('#AdvanceAmount');
+        const remaining = document.querySelector('#RemainingAmount');
+
+        function updateRemaining() {
+            const d = parseFloat(decided.value) || 0;
+            const a = parseFloat(advance.value) || 0;
+            remaining.value = (d - a).toFixed(2);
+        }
+
+        decided.addEventListener('input', updateRemaining);
+        advance.addEventListener('input', updateRemaining);
+    </script>
+</body>
+</html>

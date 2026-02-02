@@ -1,0 +1,57 @@
+﻿@model BillingMaharashtraAutos.Models.Bill
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Print</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    @Html.Raw(@" <style>
+    @media print {
+    .section {
+    margin-bottom: 10px !important;
+    }
+    @page {
+    size: A4;
+    margin:1mm;
+
+    }
+    body {
+    font-family: 'Mangal', Arial, sans-serif;
+    margin: 0;
+    }
+    .no-print {
+    display: none;
+    }
+    }
+
+   
+    </style>")
+</head>
+<body>
+    <div style="border:1px solid black; padding:15px; font-family:'Mangal'; font-size:14px;">
+        <div style="text-align: center;">
+            <h2 style="display: inline-block; margin: 0 auto;">वाहन विक्री बिल (Original)</h2>
+        </div>
+        @Html.Partial("_BillContent", Model)
+    </div>
+
+    <div style="page-break-after: always;"></div>
+   
+<div style="border:1px dashed black; padding:15px; font-family:'Mangal'; font-size:14px;">
+        <h2 style="text-align:center;">
+            <span style="display: inline-block;">वाहन विक्री बिल (Duplicate)</span>
+        </h2>
+    @Html.Partial("_BillContent", Model)
+</div>
+
+    <div class="no-print mt-4">
+        <button onclick="window.print()" class="btn btn-primary">प्रिंट करा</button>
+    </div>
+
+</body>
+</html>

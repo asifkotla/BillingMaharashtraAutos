@@ -1,0 +1,226 @@
+﻿
+@model BillingMaharashtraAutos.Models.Bill
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+NullReferenceException: 'Object reference not set to an instance of an object.'<head>
+    <meta charset="utf-8" />
+    <title>वाहन खरेदी-विक्री पावती</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    @Html.Raw(@" <style>
+    @media print {
+    .section {
+    margin-bottom: 10px !important;
+    }
+    @page {
+    size: A4;
+    margin:1mm;
+
+    }
+    body {
+    font-family: 'Mangal', Arial, sans-serif;
+    margin: 0;
+    }
+    .no-print {
+    display: none;
+    }
+    }
+
+    body {
+    font-family: 'Mangal', Arial, sans-serif;
+    margin: 40px;
+    color: #000;
+    }
+
+    .header-logo {
+    height: 60px;
+    }
+
+    .receipt-info {
+    text-align: right;
+    font-size: 14px;
+    }
+
+    .section {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    }
+
+
+    .box {
+    border: 1px solid #000;
+    padding: 10px;
+    }
+
+    .signature-line {
+    display: inline-block;
+    width: 150px;
+    border-bottom: 1px solid #000;
+    margin-top: 15px;
+    }
+
+
+    .line {
+    border-bottom: 1px solid #000;
+    display: inline-block;
+    width: 200px;
+    margin-left: 10px;
+    }
+
+    table th, table td {
+    vertical-align: middle !important;
+    }
+
+    h3 {
+    margin: 0;
+    }
+
+    p {
+    margin: 0;
+    }
+    </style>")
+</head>
+<body>
+
+    <!-- Header Section -->
+    <table class="w-100">
+        <tr>
+            <td style="width: 20%; vertical-align: top;">
+                <img src="@Url.Content("~/images/MHauto.png")" style="height: 100px; width: auto;" alt="Car" />
+
+
+            </td>
+            <td style="width: 60%; text-align: center;">
+                <h3>महाराष्ट्र ऑटो कन्सल्टंट</h3>
+                <p>एस.टी. स्टँड मागे, पत्रकारनगर रोड, सांगली - ४१६४१६</p>
+            </td>
+            <td style="width: 20%; text-align: right;">
+                <div class="receipt-info">
+                    तारीख: @Model.Date.ToString("dd/MM/yyyy")<br />
+                    पावती नंबर: @Model.ReceiptNumber
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Seller Info -->
+    <div class="section ">
+        <strong>वाहन देणाऱ्याचे नाव:</strong> @Model.SellerName&nbsp;&nbsp;&nbsp;
+        <strong>फोन नंबर:</strong> @Model.SellerPhone<br />
+        <strong>रा.:</strong> @Model.SellerAddress
+    </div>
+
+    <!-- Buyer Info -->
+    <div class="section ">
+        <strong>वाहन घेणाऱ्याचे नाव:</strong> @Model.BuyerName&nbsp;&nbsp;&nbsp;
+        <strong>फोन नंबर:</strong> @Model.BuyerPhone<br />
+        <strong>रा.:</strong> @Model.BuyerAddress
+    </div>
+
+    <!-- Vehicle Info -->
+    <div class="section ">
+        <strong>वाहन नं.:</strong> @Model.VehicleNumber&nbsp;&nbsp;
+        <strong>मॉडेल:</strong> @Model.Model&nbsp;&nbsp;
+        <strong>मेक:</strong> @Model.Make<br />
+        <strong>चेसिस नं.:</strong> @Model.ChassisNumber&nbsp;&nbsp;
+        <strong>इंजिन नं.:</strong> @Model.EngineNumber&nbsp;&nbsp;
+        <strong>कलर:</strong> @Model.Color
+    </div>
+    <div >
+    <strong>Payment Mode : @Model.PaymentMode</strong>
+        <div> <strong style="text-align:right;">Vehicle Type : @Model.VehicleType</strong></div>
+</div>
+
+    <!-- Payment Info -->
+    <div class="section">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>दिनांक</th>
+                    <th>विवरण</th>
+                    <th>रक्कम (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.Date.ToString("dd/MM/yyyy")</td>
+                    <td>वाहनाची ठरलेली रक्कम</td>
+                    <td>@Model.DecidedAmount.ToString("N2")</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>अ‍ॅडव्हान्स</td>
+                    <td>@Model.AdvanceAmount.ToString("N2")</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>ट्रान्सफर खर्च</td>
+                    <td>@Model.TransferCharges.ToString("N2")</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>कमिशन</td>
+                    <td>@Model.Commission.ToString("N2")</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><strong>एकूण रुपये</strong></td>
+                    <td><strong>@Model.TotalAmount.ToString("N2")</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Instructions -->
+    <div class="section box">
+        <p><strong>सूचना :</strong></p>
+        <ol>
+            <li>वाहन विकल्यानंतर घेणाऱ्याने पाटी लावून 15/20 दिवसांत ट्रान्सफर करून घेणे आहे, तसे न केल्यास विक्रेता जबाबदार राहणार नाही.</li>
+            <li>आजपासून त्या वाहनाचे केसेस, अपघात, फाईन, टॅक्स, पोलिस व वाहन विभागातील जबाबदारी नवीन मालकास राहील.</li>
+            <li>सदर वाहन विक्रीसाठी घेतले असल्यास विक्रेता जबाबदार राहणार नाही.</li>
+            <li>सदर वाहन सध्या @Model.BuyerName यांच्या नावावर घेतले आहे.</li>
+        </ol>
+    </div>
+
+    <!-- Signatures -->
+    <div class="d-flex justify-content-between mt-4">
+        <!-- Left: Buyer signature -->
+        <div>
+            <strong>वाहन खरेदीदाराची सही:</strong>
+            <div class="signature-line"></div><br /><br />
+            <strong>वाहन विक्रेत्याची सही:</strong>
+            <div class="signature-line"></div>
+        </div>
+
+        <!-- Right: Witnesses -->
+        <div>
+            <strong>साक्षीदार:</strong><br />
+            1) <span class="signature-line"></span><br /><br />
+            2) <span class="signature-line"></span>
+        </div>
+    </div>
+
+
+    <!-- QR Code and Stamp Area -->
+    <div class="d-flex justify-content-between mt-4">
+        <!-- QR Code -->
+        <div>
+            <strong>QR कोड:</strong><br />
+            <img src="@ViewBag.QRCodeImage" alt="QR Code" style="width: 120px; height: 100px;" />
+        </div>
+
+        <!-- Stamp Placeholder -->
+        <div style="text-align:right;">
+            <strong>स्टॅम्प:</strong><br />
+            <div style="border: 1px dashed #000; width: 100px; height: 100px; margin-top: 5px;"></div>
+        </div>
+    </div>
+
+
+
+</body>
+</html>
+
